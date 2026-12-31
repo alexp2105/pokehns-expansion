@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/vars_hns.h"
 #include "debug.h"
 #include "malloc.h"
 #include "battle.h"
