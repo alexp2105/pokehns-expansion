@@ -254,3 +254,37 @@ Route30_Text_Elm_Disaster:
 
 Route30_Text_Poliwag:
 	.string "POLIWAG: Wag waag!$"
+
+Route30_EventScript_HiddenGrotto::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, HiddenGrotto_Route30
+	goto_if_eq VAR_RESULT, 3, Route30_EventScript_HiddenGrotto_Claimed
+	goto_if_eq VAR_RESULT, 0, Route30_EventScript_HiddenGrotto_Full
+	msgbox Route30_Text_HiddenGrotto_Received, MSGBOX_DEFAULT
+	release
+	end
+
+Route30_EventScript_HiddenGrotto_Claimed::
+	msgbox Route30_Text_HiddenGrotto_Empty, MSGBOX_DEFAULT
+	release
+	end
+
+Route30_EventScript_HiddenGrotto_Full::
+	msgbox Route30_Text_HiddenGrotto_Full, MSGBOX_DEFAULT
+	release
+	end
+
+Route30_Text_HiddenGrotto_Received:
+	.string "A MAREEP emerged from the hidden\n"
+	.string "grove! It joined your team!$"
+
+Route30_Text_HiddenGrotto_Empty:
+	.string "The grove is quiet. It seems\n"
+	.string "its gift has already been\n"
+	.string "claimed.$"
+
+Route30_Text_HiddenGrotto_Full:
+	.string "The MAREEP cannot join you.\p"
+	.string "Make room in your party or\n"
+	.string "POKéMON storage first.$"
