@@ -277,10 +277,10 @@ Route30_EventScript_HiddenGrotto_Full::
 
 Route30_Text_HiddenGrotto_Received:
 	.string "A MAREEP emerged from the hidden\n"
-	.string "grove! It joined your team!$"
+	.string "grotto! It joined your team!$"
 
 Route30_Text_HiddenGrotto_Empty:
-	.string "The grove is quiet. It seems\n"
+	.string "The grotto is quiet. It seems\n"
 	.string "its gift has already been\n"
 	.string "claimed.$"
 
