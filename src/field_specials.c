@@ -6162,7 +6162,7 @@ void GivePartyMonNationalRibbon(void)
  * Mareep is deliberately received with a competitive-oriented build from the
  * start; its EV investment remains useful as it evolves into Ampharos.
  */
-u16 HiddenGrotto_Route30(void)
+void HiddenGrotto_Route30(void)
 {
     struct Pokemon mon;
     u32 hpEv = 4;
@@ -6170,13 +6170,18 @@ u16 HiddenGrotto_Route30(void)
     u32 speedEv = 252;
     u16 heldItem = ITEM_EVIOLITE;
     u8 abilityNum = 0;
-    u8 result;
 
     if (VarGet(VAR_HIDDEN_GROTTO_ROUTE_30))
-        return 3; // Already claimed.
+    {
+        gSpecialVar_Result = 3; // Already claimed.
+        return;
+    }
 
     if (IsPlayerPartyAndPokemonStorageFull())
-        return 0;
+    {
+        gSpecialVar_Result = 0;
+        return;
+    }
 
     CreateMonWithIVs(&mon, SPECIES_MAREEP, 10,
         GetMonPersonality(SPECIES_MAREEP, MON_MALE, NATURE_MODEST, RANDOM_UNOWN_LETTER),
@@ -6190,9 +6195,7 @@ u16 HiddenGrotto_Route30(void)
     SetMonData(&mon, MON_DATA_HELD_ITEM, &heldItem);
     CalculateMonStats(&mon);
 
-    result = GiveCapturedMonToPlayer(&mon);
-    if (result != MON_CANT_GIVE)
+    gSpecialVar_Result = GiveCapturedMonToPlayer(&mon);
+    if (gSpecialVar_Result != MON_CANT_GIVE)
         VarSet(VAR_HIDDEN_GROTTO_ROUTE_30, 1);
-
-    return result;
 }
