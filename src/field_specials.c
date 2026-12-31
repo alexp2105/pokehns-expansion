@@ -6156,3 +6156,43 @@ void GivePartyMonNationalRibbon(void)
             TryPutSpotTheCutiesOnAir(mon, MON_DATA_NATIONAL_RIBBON);
     }
 }
+
+/*
+ * First prototype Hidden Grotto reward.
+ * Mareep is deliberately received with a competitive-oriented build from the
+ * start; its EV investment remains useful as it evolves into Ampharos.
+ */
+u16 HiddenGrotto_Route30(void)
+{
+    struct Pokemon mon;
+    u32 hpEv = 4;
+    u32 spAttackEv = 252;
+    u32 speedEv = 252;
+    u16 heldItem = ITEM_EVIOLITE;
+    u8 abilityNum = 0;
+    u8 result;
+
+    if (VarGet(VAR_HIDDEN_GROTTO_ROUTE_30))
+        return 3; // Already claimed.
+
+    if (IsPlayerPartyAndPokemonStorageFull())
+        return 0;
+
+    CreateMonWithIVs(&mon, SPECIES_MAREEP, 10,
+        GetMonPersonality(SPECIES_MAREEP, MON_MALE, NATURE_MODEST, RANDOM_UNOWN_LETTER),
+        OTID_STRUCT_PLAYER_ID, MAX_PER_STAT_IVS);
+    GiveMonInitialMoveset(&mon);
+
+    SetMonData(&mon, MON_DATA_HP_EV, &hpEv);
+    SetMonData(&mon, MON_DATA_SPATK_EV, &spAttackEv);
+    SetMonData(&mon, MON_DATA_SPEED_EV, &speedEv);
+    SetMonData(&mon, MON_DATA_ABILITY_NUM, &abilityNum); // Static.
+    SetMonData(&mon, MON_DATA_HELD_ITEM, &heldItem);
+    CalculateMonStats(&mon);
+
+    result = GiveCapturedMonToPlayer(&mon);
+    if (result != MON_CANT_GIVE)
+        VarSet(VAR_HIDDEN_GROTTO_ROUTE_30, 1);
+
+    return result;
+}
