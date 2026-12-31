@@ -136,7 +136,7 @@
 #define VAR_UNUSED_HNS_0x40E4                            0x40E4 // Emerald VAR_GIFT_UNUSED_7 - see Mystery Gift block above
 
 #define VAR_HIDDEN_GROTTO_ROUTE_30                        0x40E5
-#define VAR_UNUSED_HNS_0x40E5                            0x40E5 // Emerald VAR_UNUSED_0x40E5 - no references in any build
+// 0x40E5 is allocated to the Route 30 Hidden Grotto claim-state variable above.
 
 // !!! UNSAFE: daily counters. Written by universal engine code that runs during
 // !!! normal HnS gameplay. Do NOT claim these addresses for HnS content.
